@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zylink - Bio Link App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #222;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .profile {
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      background: #007bff;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 32px;
+      margin: 0 auto 10px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-btn {
+      display: block;
+      padding: 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      background: #007bff;
+      color: #fff;
+      transition: 0.2s;
+    }
+
+    .link-btn:hover {
+      opacity: 0.8;
+    }
+
+    .link-btn.placeholder {
+      background: #ccc;
+      color: #333;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Profil User -->
+    <div class="profile">
+      <div class="avatar" id="avatar">B</div>
+      <h2 id="username">@bima</h2>
+      <p id="bio">Halo, ini contoh akun demo di Zylink 🎉</p>
+    </div>
+
+    <!-- Daftar Link -->
+    <div id="links" class="links">
+      <!-- Link contoh -->
+      <a href="https://youtube.com" class="link-btn blue">
+        🎵 Musik Favorit
+      </a>
+      <a href="https://instagram.com" class="link-btn blue">
+        📸 Instagram
+      </a>
+      <a href="https://github.com" class="link-btn blue">
+        💻 GitHub
+      </a>
+      <!-- Placeholder tambah link -->
+      <button class="link-btn placeholder">+ Tambah Link Baru</button>
+    </div>
+  </div>
+
+  <script>
+    // Script interaksi user sederhana
+    document.querySelector(".placeholder").addEventListener("click", () => {
+      const newLink = prompt("Masukkan URL link baru:");
+      if (newLink) {
+        const linkBtn = document.createElement("a");
+        linkBtn.href = newLink;
+        linkBtn.textContent = "🔗 Link Baru";
+        linkBtn.className = "link-btn blue";
+        document.getElementById("links").insertBefore(linkBtn, document.querySelector(".placeholder"));
+      }
+    });
+  </script>
+</body>
+</html>
